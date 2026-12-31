@@ -7,14 +7,14 @@
 | 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | `photos` | `string[]` | 是 | — | 1～2 张工作区相对路径：`photos[0]` 为下半幅主图，`photos[1]` 为上半幅雨伞伞面图；仅传 1 张时自动复用并错开焦点。 |
-| `text` | `string[]` | 否 | `["Color", "Walk"]` | 2 组短词（支持中英文），每组在上下两区各排布 1 次。 |
+| `text` | `string[]` | 否 | `["Color", "Walk"]` | 2 组短词，默认纯英文（仅用户明确要求时支持中文兜底），每组在上下两区各排布 1 次。 |
 | `focus` | `number[][]` | 否 | `[[0.50,0.36],[0.50,0.45]]` | 归一化取景焦点 `[fx, fy]`（0～1），防止裁切人脸。 |
 | `canopy_focus` | `number[]` | 否 | `[0.50, 0.45]` | 单独覆盖伞面照片焦点（亦兼容 `canopyFocus`）。 |
 | `split_y` | `number` | 否 | `0.50` | 上下分界比例，范围 `[0.36, 0.64]`（亦兼容 `splitY`）。 |
 | `mask` | `string` | 否 | `null` | 下半幅主图的同尺寸前景遮罩路径（兼容 1/L、等通道 RGB、RGBA/LA）。未传时自动启用随包离线模型 `assets/seg_model.npz` 避让人脸。 |
 | `sky_palette` | `object` | 否 | `{"center":"#d7e7f6","mid":"#a7c6e4","edge":"#7aa0ca","handle":"#2c2e3b"}` | 上半幅径向天空与伞骨弯柄色板。 |
 | `star_palette` | `object` | 否 | `{"white":"#ffffff","accent":"#4bb2ff"}` | 四角星芒主白与冰蓝高亮色（亦兼容 `starPalette`）。 |
-| `font_style` | `string` | 否 | `"hand"` | `"hand"`（手写体）或 `"clean"`（无衬线体）；含中文自动切换内置中文字体。 |
+| `font_style` | `string` | 否 | `"hand"` | `"hand"`（手写体）或 `"clean"`（无衬线体）；仅在用户明确指定中文文案时自动切换内置中文字体兜底。 |
 | `width` / `height` | `integer` | 否 | `1080` / `1440` | 输出 PNG 尺寸（3:4 竖版）。 |
 | `seed` | `integer` | 否 | `42` | 确定性随机种子（控制天空颗粒去色带与微星点分布）。 |
 | `output_name` | `string` | 否 | `"umbrella_album_day.png"` | 输出目录内的 PNG 文件名。 |
@@ -48,4 +48,4 @@ python3 '<包路径>/scripts/render.py' --out '<输出目录>' --config-json '{"
 ## 4. 内置开源资产与许可
 
 - `assets/seg_model.npz`：离线轻量前景显著性模型（纯 NumPy 推理，无外网下载）。
-- `assets/fonts/IndieFlower-Regular.ttf`、`assets/fonts/Inter-SemiBold.ttf`、`assets/fonts/ZCOOLKuaiLe-Regular.ttf`：SIL Open Font License 1.1（完整协议见 `assets/fonts/OFL.txt`）。
+- `assets/fonts/IndieFlower-Regular.ttf`、`assets/fonts/Inter-SemiBold.ttf`、`assets/fonts/ZCOOLKuaiLe-Regular.ttf`（仅在用户明确指定中文文案时的字形兜底）：SIL Open Font License 1.1（完整协议见 `assets/fonts/OFL.txt`）。
